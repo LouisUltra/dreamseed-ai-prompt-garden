@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DreamSeed AI Prompt Garden</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">DreamSeed AI Creator Tool</p>
+          <h1 id="page-title">AI Prompt Garden</h1>
+          <p class="hero-copy">
+            组合角色、目标、语气与输出格式，快速生成可以放进大模型或 Agent 工作流里的结构化提示词。
+          </p>
+        </div>
+        <button class="copy-button" id="copyPrompt" type="button">复制 Prompt</button>
+      </section>
+
+      <section class="workspace" aria-label="Prompt generator">
+        <form class="panel" id="promptForm">
+          <label>
+            创作场景
+            <select id="scenario">
+              <option value="product">AI 产品原型</option>
+              <option value="agent">Agent 工作流</option>
+              <option value="content">AI 辅助创作</option>
+              <option value="research">资料研究总结</option>
+            </select>
+          </label>
+
+          <label>
+            任务目标
+            <textarea id="goal" rows="4" placeholder="例如：帮我设计一个适合独立开发者的算力折扣分析工具">帮我设计一个适合独立开发者的 AI 创作工具原型</textarea>
+          </label>
+
+          <label>
+            目标受众
+            <input id="audience" value="独立开发者、AI 创作者和产品原型团队" />
+          </label>
+
+          <label>
+            输出格式
+            <select id="format">
+              <option value="结构化方案">结构化方案</option>
+              <option value="产品需求文档">产品需求文档</option>
+              <option value="执行清单">执行清单</option>
+              <option value="对比表格">对比表格</option>
+            </select>
+          </label>
+
+          <label>
+            风格语气
+            <select id="tone">
+              <option value="清晰、务实、鼓励行动">清晰、务实、鼓励行动</option>
+              <option value="专业、严谨、适合评审">专业、严谨、适合评审</option>
+              <option value="轻松、有创意、适合头脑风暴">轻松、有创意、适合头脑风暴</option>
+            </select>
+          </label>
+        </form>
+
+        <section class="preview" aria-live="polite">
+          <div class="preview-header">
+            <p>Generated Prompt</p>
+            <span id="status">实时生成</span>
+          </div>
+          <pre id="output"></pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
